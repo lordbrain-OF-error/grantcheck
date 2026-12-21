@@ -1,0 +1,159 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --ink: #1c2430;
+  --muted: #5c6773;
+  --card: #fffdf8;
+  --line: #d9d1c3;
+  --accent: #1f4f46;
+  --accent-ink: #f7f3ea;
+  --warn: #8a4b12;
+  --bad: #8b2e2e;
+  --ok: #1f4f46;
+  --partial: #8a5a12;
+  --unknown: #3d4c6b;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+header p,
+.muted {
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 800px) {
+  .grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+label.file {
+  display: block;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.actions,
+.demo-list,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.9rem;
+}
+
+.status.splneno { background: #dce8e4; color: var(--ok); }
+.status.castecne { background: #f3e4c8; color: var(--partial); }
+.status.chybi { background: #f0d6d6; color: var(--bad); }
+.status.nejasne { background: #dde3f0; color: var(--unknown); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cards {
+  display: none;
+}
+
+.error {
+  color: var(--bad);
+}
+
+.citation {
+  background: #f7f1e4;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 799px) {
+  table {
+    display: none;
+  }
+
+  .cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+}
